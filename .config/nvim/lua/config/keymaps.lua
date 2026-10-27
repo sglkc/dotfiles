@@ -124,3 +124,13 @@ _G.compileAndRun = function()
 end
 
 map('n', '<leader>c', ':lua compileAndRun()<CR>')
+
+map('n', '<leader>b', function()
+  local bufs = vim.tbl_filter(function(b)
+    return vim.bo[b].buflisted and vim.api.nvim_buf_get_name(b) ~= ''
+  end, vim.api.nvim_list_bufs())
+  vim.ui.select(bufs, {
+    prompt = 'Buffers',
+    format_item = function(b) return vim.fn.fnamemodify(vim.api.nvim_buf_get_name(b), ':~:.') end,
+  }, function(b) if b then vim.api.nvim_set_current_buf(b) end end)
+end, { desc = 'Find buffers' })
