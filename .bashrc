@@ -164,3 +164,6 @@ fi
 
 # rustup for rust
 [[ -d "$HOME/.cargo" ]] && . "$HOME/.cargo/env"
+
+# lmstudio
+[[ -d "$HOME/.lmstudio/bin" ]] && export PATH="$PATH:$HOME/.lmstudio/bin"

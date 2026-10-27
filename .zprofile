@@ -2,7 +2,7 @@
 # Environment variables and PATH configuration
 # ------------------------------------------------------------------------------
 
-export EDITOR=$(which vim)
+export EDITOR="$(which nvim) --clean"
 
 # Local bin
 LOCAL_BIN="$HOME/.local/bin"
@@ -68,3 +68,7 @@ export ANDROID_HOME="/usr/lib/android-sdk"
 # --color=marker:#b4befe,fg+:#cdd6f4,prompt:#cba6f7,hl+:#f38ba8 \
 # --color=selected-bg:#45475a \
 # --color=border:#313244,label:#cdd6f4"
+
+# php
+export PHP_HOME="$PROTO_HOME/tools/php/$PROTO_PHP_VERSION";
+export PATH="$HOME/.composer/vendor/bin:$PATH";
