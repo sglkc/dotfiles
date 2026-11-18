@@ -93,19 +93,23 @@ if [[ ! -d "$PACKAGE_STORE" ]]; then
   sudo chown "$USER":"$USER" "$PACKAGE_STORE"
 fi
 
-if [[ -x "$(command -v npm)" ]]; then
+if [[ -d "$PACKAGE_STORE/npm/bin" ]]; then
   export NPM_HOME="$PACKAGE_STORE/npm"
   export PATH="$PATH:$NPM_HOME/bin"
   # eval "$(npm completion)" # slow
 fi
 
-if [[ -x "$(command -v pnpm)" ]]; then
-  export PNPM_HOME="$PACKAGE_STORE/pnpm"
-  export PATH="$PATH:$PNPM_HOME"
-  # eval "$(pnpm completion bash)" # slow
+export PNPM_HOME="$HOME/.local/share/packages/pnpm"
+if [[ -d "$PNPM_HOME/bin" ]]; then
+  case ":$PATH:" in
+    *":$PNPM_HOME/bin:"*) ;;
+    *) export PATH="$PATH:$PNPM_HOME/bin" ;;
+  esac
 fi
 
 # TODO: cache and tool dir
+[[ -d "$PACKAGE_STORE/uv/bin" ]] && export PATH="$PATH:$PACKAGE_STORE/uv/bin"
+[[ -d "$PACKAGE_STORE/uv/python/bin" ]] && export PATH="$PATH:$PACKAGE_STORE/uv/python/bin"
 if [[ -x "$(command -v uv)" ]]; then
   export UV_HOME="$PACKAGE_STORE/uv"
   export UV_CACHE_DIR="$UV_HOME/cache"
@@ -115,13 +119,12 @@ if [[ -x "$(command -v uv)" ]]; then
   export UV_PYTHON_INSTALL_DIR="$UV_HOME/python"
   export UV_PYTHON_CACHE_DIR="$UV_HOME/python/cache"
   export UV_PYTHON_INSTALL_BIN=1
-  export PATH="$PATH:$UV_TOOL_BIN_DIR:$UV_PYTHON_BIN_DIR"
 fi
 
 # go version manager
 [ -s "${HOME}/.g/env" ] && \. "${HOME}/.g/env"
 
-if [[ -x "$(command -v go)" ]]; then
+if [[ -d "$PACKAGE_STORE/go/bin" ]]; then
   export GOPATH="$PACKAGE_STORE/go"
   export PATH="$PATH:$GOPATH/bin"
 fi
@@ -129,7 +132,7 @@ fi
 # php version manager
 [ -s "${HOME}/.phpbrew/bashrc" ] && \. "${HOME}/.phpbrew/bashrc"
 
-if [[ -x "$(command -v composer)" ]]; then
+if [[ -d "$PACKAGE_STORE/composer/vendor/bin" ]]; then
   export COMPOSER_HOME="$PACKAGE_STORE/composer"
   export PATH="$PATH:$COMPOSER_HOME/vendor/bin"
 fi
@@ -143,9 +146,9 @@ fi
 
 # android studio from apt
 export ANDROID_HOME="/usr/lib/android-sdk"
-if [ -d "$ANDROID_HOME" ]; then
-  export PATH="$ANDROID_HOME/tools:$ANDROID_HOME/platform-tools:$ANDROID_HOME/tools/bin:$PATH"
-fi
+[[ -d "$ANDROID_HOME/tools/bin" ]] && export PATH="$ANDROID_HOME/tools/bin:$PATH"
+[[ -d "$ANDROID_HOME/platform-tools" ]] && export PATH="$ANDROID_HOME/platform-tools:$PATH"
+[[ -d "$ANDROID_HOME/tools" ]] && export PATH="$ANDROID_HOME/tools:$PATH"
 
 # moon
 if [[ -x "$(command -v moon)" ]]; then
@@ -163,7 +166,7 @@ if [[ -x "$(command -v zoxide)" ]]; then
 fi
 
 # rustup for rust
-[[ -d "$HOME/.cargo" ]] && . "$HOME/.cargo/env"
+[[ -d "$HOME/.cargo/bin" && -s "$HOME/.cargo/env" ]] && . "$HOME/.cargo/env"
 
 # lmstudio
 [[ -d "$HOME/.lmstudio/bin" ]] && export PATH="$PATH:$HOME/.lmstudio/bin"
