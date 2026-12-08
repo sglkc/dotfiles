@@ -41,7 +41,14 @@ alias ......='cd ../../..'
 
 alias lg='lazygit'
 alias e='exit'
-alias venv='uv venv --allow-existing && source .venv/bin/activate'
+venv() {
+  [[ -d .venv ]] || uv venv ${1:+--python} ${1:+$1} || return
+  source .venv/bin/activate
+}
+# proto's activate hook re-prepends its python on every prompt; keep the venv in front
+_venv_first() { [[ -n $VIRTUAL_ENV ]] && path=("$VIRTUAL_ENV/bin" ${path:#$VIRTUAL_ENV/bin}) }
+autoload -Uz add-zsh-hook
+add-zsh-hook precmd _venv_first
 alias csvlens='csvlens -i --colorful'
 
 # safe delete
@@ -91,3 +98,40 @@ if (( $+commands[zoxide] )); then
   eval "$(zoxide init zsh)"
   alias cd=z
 fi
+
+# Added by LM Studio CLI (lms)
+[[ -d "$HOME/.lmstudio/bin" ]] && export PATH="$PATH:$HOME/.lmstudio/bin"
+# End of LM Studio CLI section
+
+start_egpu() {
+  sudo mv /etc/modprobe.d/ghelper-gpu-block.conf{,.off} 2>/dev/null
+  sudo mv /etc/udev/rules.d/50-ghelper-remove-dgpu.rules{,.off} 2>/dev/null
+  sudo udevadm control --reload-rules
+  echo 1 | sudo tee /sys/bus/pci/devices/0000:00:04.1/rescan
+  lspci -nn | grep -Ei "vga|3d|gpu"
+  sudo modprobe nvidia && sudo modprobe nvidia_drm
+  nvidia-smi -L
+  cat /sys/bus/pci/devices/0000:00:04.1/current_link_speed
+  cat /sys/bus/pci/devices/0000:00:04.1/current_link_width
+  systemctl start lactd
+  lact gui & disown
+}
+
+# >>> grok installer >>>
+[[ -d "$HOME/.grok/bin" ]] && export PATH="$HOME/.grok/bin:$PATH"
+[[ -d "$HOME/.grok/completions/zsh" ]] && fpath=("$HOME/.grok/completions/zsh" $fpath)
+autoload -Uz compinit && compinit -C
+# <<< grok installer <<<
+
+# opencode
+[[ -d "$HOME/.opencode/bin" ]] && export PATH="$HOME/.opencode/bin:$PATH"
+
+# pnpm
+export PNPM_HOME="${PNPM_HOME:-$HOME/.local/share/packages/pnpm}"
+if [[ -d "$PNPM_HOME/bin" ]]; then
+  case ":$PATH:" in
+    *":$PNPM_HOME/bin:"*) ;;
+    *) export PATH="$PNPM_HOME/bin:$PATH" ;;
+  esac
+fi
+# pnpm end
