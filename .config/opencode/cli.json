@@ -1,0 +1,53 @@
+{
+  "$schema": "https://opencode.ai/v2/cli.json",
+  "theme": {
+    "name": "system"
+  },
+  "diffs": {
+    "wrap": "word"
+  },
+  "session": {
+    "sidebar": "hide",
+    "scrollbar": true,
+    "thinking": "show",
+    "submit_scroll": "bottom",
+    "markdown": "rendered",
+    "verbosity": "low",
+    "image_preview": true,
+    "tps": true,
+    "new_location": "launch",
+    "permissions": "prompt",
+    "grouping": "auto"
+  },
+  "keybinds": {
+    "input.line.home": "ctrl+a,home",
+    "input.line.end": "ctrl+e,end",
+    "session.first": "ctrl+g,alt+home",
+    "session.last": "ctrl+alt+g",
+    "terminal.suspend": false,
+    "input.undo": "ctrl+z,ctrl+-,super+z"
+  },
+  "animations": true,
+  "tabs": {
+    "mode": "auto"
+  },
+  "prompt": {
+    "image_preview": true
+  },
+  "attention": {
+    "notifications": true,
+    "sound": true,
+    "volume": 1,
+    "sounds": {
+      "default": "/usr/share/sounds/freedesktop/stereo/complete.oga",
+      "question": "/usr/share/sounds/freedesktop/stereo/complete.oga",
+      "permission": "/usr/share/sounds/freedesktop/stereo/complete.oga",
+      "done": "/usr/share/sounds/freedesktop/stereo/complete.oga",
+      "subagent_done": "/usr/share/sounds/freedesktop/stereo/complete.oga"
+    }
+  },
+  "terminal": {
+    "title": true,
+    "copy": "select"
+  }
+}
