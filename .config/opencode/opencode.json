@@ -12,10 +12,14 @@
         ]
       },
       "semble": {
-        "type": "local",
         "command": [
+          "uvx",
+          "--from",
+          "semble[mcp]==0.9.0",
           "semble"
-        ]
+        ],
+        "type": "local",
+        "enabled": true
       },
       "jupyter": {
         "disabled": true,
